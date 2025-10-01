@@ -1,0 +1,395 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HerbGlow Hair Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <img id="logo" src="https://images.unsplash.com/photo-1617262114278-6d5d8a35dc9c?q=80&w=160&auto=format&fit=crop" alt="HerbGlow Logo"/>
+        <span>HerbGlow</span>
+      </a>
+      <nav class="nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <button id="open-cart" class="cart-button" aria-label="Open cart">🛒 <span id="cart-count" class="badge">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="section home">
+      <div class="container">
+        <h1>Nourish Your Hair, Naturally</h1>
+        <p class="subtitle">Ayurvedic care for shine, strength, and scalp health.</p>
+
+        <div class="product-grid">
+          <article class="product" data-id="shampoo" data-name="HerbGlow Hair Shampoo" data-price="449">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1596468937873-8b4e1dcdffe0?q=80&w=800&auto=format&fit=crop" alt="Hair Shampoo"/>
+            </div>
+            <div class="product-info">
+              <h3>Hair Shampoo</h3>
+              <p>Gentle, sulfate-free cleanse with neem and aloe to purify and soothe.</p>
+              <div class="product-foot">
+                <span class="price">₹449</span>
+                <div class="actions">
+                  <button class="btn buy-now">Buy Now</button>
+                  <button class="btn outline add-to-cart">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-id="oil" data-name="HerbGlow Hair Oil" data-price="299">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1629196913881-0b2bcbac2f26?q=80&w=800&auto=format&fit=crop" alt="Hair Oil"/>
+            </div>
+            <div class="product-info">
+              <h3>Hair Oil</h3>
+              <p>Bhringraj, amla, and coconut blend for deep nourishment and growth.</p>
+              <div class="product-foot">
+                <span class="price">₹299</span>
+                <div class="actions">
+                  <button class="btn buy-now">Buy Now</button>
+                  <button class="btn outline add-to-cart">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-id="serum" data-name="HerbGlow Hair Serum" data-price="799">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1616406432273-59d2b7b20b39?q=80&w=800&auto=format&fit=crop" alt="Hair Serum"/>
+            </div>
+            <div class="product-info">
+              <h3>Hair Serum</h3>
+              <p>Light argan-keratin serum for frizz control and mirror-like shine.</p>
+              <div class="product-foot">
+                <span class="price">₹799</span>
+                <div class="actions">
+                  <button class="btn buy-now">Buy Now</button>
+                  <button class="btn outline add-to-cart">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container">
+        <h2>About HerbGlow</h2>
+        <div class="about-grid">
+          <div>
+            <h3>Ayurvedic History</h3>
+            <p>Ayurveda, a 5,000-year-old holistic system from India, emphasizes balance across body, mind, and environment. Hair rituals traditionally use botanicals like bhringraj, amla, brahmi, neem, and hibiscus to cleanse, nourish, and protect.</p>
+          </div>
+          <div>
+            <h3>Benefits</h3>
+            <ul>
+              <li>Supports scalp health and reduces dandruff</li>
+              <li>Strengthens roots and minimizes breakage</li>
+              <li>Boosts shine and smoothness naturally</li>
+              <li>Clean formulas, no harsh sulfates or parabens</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Our Mission</h3>
+            <p>We craft effective, transparent, and sustainable hair care that respects ancient wisdom and modern science—making your daily ritual luxurious and planet-kind.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Basket</h3>
+      <button id="close-cart" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+      <button id="checkout" class="btn wide">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> HerbGlow. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+/* styles.css */
+:root{
+  --bg:#0b0f14;
+  --bg-elev:#111823;
+  --card:#131b27;
+  --muted:#93a1b3;
+  --text:#e6edf3;
+  --accent:#7ee787;
+  --accent2:#1f6feb;
+  --danger:#ff6b6b;
+  --ring:rgba(126,231,135,.35);
+  --grad: radial-gradient(1200px 600px at 10% -10%, rgba(31,111,235,.15), transparent 60%), radial-gradient(1200px 600px at 110% 10%, rgba(126,231,135,.12), transparent 50%), linear-gradient(180deg, #0b0f14 0%, #0b0f14 100%);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:var(--grad);
+  min-height:100vh;
+  line-height:1.6;
+}
+
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,14,20,.7);backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text);font-weight:700;letter-spacing:.5px}
+#logo{width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;gap:14px}
+.nav-link{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;transition:.2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.cart-button{background:var(--accent2);color:white;border:none;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:8px}
+.badge{background:rgba(255,255,255,.2);padding:2px 8px;border-radius:999px}
+
+.section{padding:56px 0}
+.home h1{font-size:36px;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 28px}
+
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.product-grid{grid-template-columns:1fr}}
+
+.product{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.product:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.45);border-color:rgba(126,231,135,.35)}
+.product-image{position:relative;aspect-ratio:16/11;background:var(--card)}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:16px;display:flex;flex-direction:column;gap:10px}
+.product-info h3{margin:0}
+.product-info p{margin:0;color:var(--muted)}
+.product-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.price{font-weight:700;color:var(--accent)}
+.actions{display:flex;gap:10px}
+
+.btn{background:var(--accent);color:#0a0f14;border:none;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(126,231,135,.2)}
+.btn:hover{filter:brightness(1.05)}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text)}
+.btn.wide{width:100%;padding:12px 14px}
+
+.about h2{margin-top:0}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+
+.cart-drawer{
+  position:fixed;right:0;top:0;height:100vh;width:360px;max-width:92vw;
+  background:var(--bg-elev);border-left:1px solid rgba(255,255,255,.08);
+  transform:translateX(100%);transition:transform .25s ease;z-index:50;
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.icon-btn{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer}
+.cart-items{flex:1;overflow:auto;padding:10px}
+.cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px;margin:10px 0}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.item-meta{display:flex;flex-direction:column}
+.item-name{font-weight:600}
+.item-price{color:var(--muted);font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text);border-radius:8px;width:26px;height:26px;cursor:pointer}
+.remove{color:var(--danger);cursor:pointer;border:none;background:transparent}
+.cart-footer{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg, rgba(255,255,255,.03), transparent)}
+.cart-total{display:flex;align-items:center;justify-content:space-between}
+
+.site-footer{border-top:1px solid rgba(255,255,255,.06);padding:18px 0;color:var(--muted);background:rgba(10,14,20,.6);backdrop-filter: blur(6px)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1b2636;color:#e6edf3;border:1px solid rgba(255,255,255,.12);padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1}
+// script.js
+const select = (q, ctx = document) => ctx.querySelector(q);
+const selectAll = (q, ctx = document) => Array.from(ctx.querySelectorAll(q));
+
+const cartDrawer = select('#cart-drawer');
+const openCartBtn = select('#open-cart');
+const closeCartBtn = select('#close-cart');
+const cartItemsEl = select('#cart-items');
+const cartTotalEl = select('#cart-total');
+const cartCountEl = select('#cart-count');
+const checkoutBtn = select('#checkout');
+const toastEl = select('#toast');
+const yearEl = select('#year');
+
+yearEl.textContent = new Date().getFullYear();
+
+const imageById = {
+  shampoo: 'https://images.unsplash.com/photo-1596468937873-8b4e1dcdffe0?q=80&w=400&auto=format&fit=crop',
+  oil: 'https://images.unsplash.com/photo-1629196913881-0b2bcbac2f26?q=80&w=400&auto=format&fit=crop',
+  serum: 'https://images.unsplash.com/photo-1616406432273-59d2b7b20b39?q=80&w=400&auto=format&fit=crop',
+};
+
+const storageKey = 'herbglow_cart_v1';
+let cart = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+function saveCart() {
+  localStorage.setItem(storageKey, JSON.stringify(cart));
+}
+
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 1400);
+}
+
+function openCart() {
+  cartDrawer.classList.add('open');
+  cartDrawer.setAttribute('aria-hidden', 'false');
+}
+
+function closeCart() {
+  cartDrawer.classList.remove('open');
+  cartDrawer.setAttribute('aria-hidden', 'true');
+}
+
+openCartBtn.addEventListener('click', openCart);
+closeCartBtn.addEventListener('click', closeCart);
+
+function addToCart(item) {
+  const existing = cart.find(p => p.id === item.id);
+  if (existing) {
+    existing.qty += item.qty;
+  } else {
+    cart.push(item);
+  }
+  saveCart();
+  renderCart();
+  showToast('Added to basket');
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+  saveCart();
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(p => p.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function formatINR(n) {
+  return `₹${n}`;
+}
+
+function renderCart() {
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = '<p style="color:#93a1b3;margin:10px 0;">Your basket is empty.</p>';
+  } else {
+    cartItemsEl.innerHTML = cart.map(item => {
+      const lineTotal = item.price * item.qty;
+      return `
+        <div class="cart-item" data-id="${item.id}">
+          <img src="${imageById[item.id] || ''}" alt="${item.name}">
+          <div class="item-meta">
+            <span class="item-name">${item.name}</span>
+            <span class="item-price">${formatINR(item.price)} each</span>
+            <div class="qty">
+              <button class="dec" aria-label="Decrease">−</button>
+              <span>${item.qty}</span>
+              <button class="inc" aria-label="Increase">+</button>
+              <button class="remove" aria-label="Remove">Remove</button>
+            </div>
+          </div>
+          <strong>${formatINR(lineTotal)}</strong>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  cartTotalEl.textContent = formatINR(total);
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+  cartCountEl.textContent = count;
+
+  // Bind qty buttons
+  selectAll('.cart-item').forEach(row => {
+    const id = row.getAttribute('data-id');
+    row.querySelector('.inc')?.addEventListener('click', () => updateQty(id, 1));
+    row.querySelector('.dec')?.addEventListener('click', () => updateQty(id, -1));
+    row.querySelector('.remove')?.addEventListener('click', () => removeItem(id));
+  });
+}
+
+function handleBuyNow(article) {
+  const id = article.getAttribute('data-id');
+  const name = article.getAttribute('data-name');
+  const price = Number(article.getAttribute('data-price'));
+  addToCart({ id, name, price, qty: 1 });
+  openCart();
+}
+
+function handleAddToCart(article) {
+  const id = article.getAttribute('data-id');
+  const name = article.getAttribute('data-name');
+  const price = Number(article.getAttribute('data-price'));
+  addToCart({ id, name, price, qty: 1 });
+}
+
+selectAll('.product').forEach(article => {
+  const buyNow = article.querySelector('.buy-now');
+  const addBtn = article.querySelector('.add-to-cart');
+  buyNow.addEventListener('click', () => handleBuyNow(article));
+  addBtn.addEventListener('click', () => handleAddToCart(article));
+});
+
+checkoutBtn.addEventListener('click', () => {
+  if (cart.length === 0) { showToast('Basket is empty'); return; }
+  const confirmation = confirm('Proceed to checkout?');
+  if (!confirmation) return;
+  // Simulate checkout success
+  showToast('Checkout complete! Thank you.');
+  cart = [];
+  saveCart();
+  renderCart();
+  closeCart();
+});
+
+// Initial render
+renderCart();
